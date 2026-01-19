@@ -1,0 +1,61 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Register Form</title>
+  </head>
+  <body>
+    <form action="*" method="post" id="submitForm">
+        <label for="name">Name</label>
+        <input type="text" id="name" name="name">
+        <label for="email">Email</label>
+        <input type="email" name="email" id="email">
+        <label for="password">Password</label>
+        <input type="password" name="password" id="password">
+        <select name="role" id="role">
+            <option value="admin">parent</option>
+            <option value="student">student</option>
+            <option value="teacher">teacher</option>
+        </select>
+      <input type="submit" value="Submit" />
+    </form>
+    <script>
+      document
+        .getElementById("submitForm")
+        .addEventListener("submit", async function regForm(e) {
+          e.preventDefault();
+          const name = document.getElementById("name").value;
+          const email = document.getElementById("email").value;
+          const password = document.getElementById("password").value;
+          const role = document.getElementById("role").value;
+          try {
+            const response = await fetch(
+              "http://localhost/apiTest/register.php",
+              {
+                method: "POST",
+                headers: {
+                  "Content-Type": "application/json",
+                },
+                body: JSON.stringify({
+                  name: name,
+                  email: email,
+                  password: password,
+                  role: role
+                }),
+              },
+            );
+
+            const data = await response.json();
+            if(data.message !== undefined){ 
+                console.log(data.message);
+            }else{ 
+                alert(data.error);
+            }
+          } catch (error) {
+            console.log("Error",error);
+          }
+        });
+    </script>
+  </body>
+</html>
